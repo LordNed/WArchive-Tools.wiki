@@ -2,7 +2,7 @@ This page provides an overview of the structure of the archive format.
 
 # Header
 
-The header of an archive is padded to be 64/0x40 bytes long. It contains the following properties:
+The header of an archive is padded out to be 64/0x40 bytes long. It contains the following properties:
 
 `/*0x00*/ const string MAGIC = "RARC";`
 
