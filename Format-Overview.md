@@ -7,14 +7,14 @@ The header of an archive is padded out to be 64/0x40 bytes long. It contains the
 ```
 /*0x00*/ char[4]; // 'R','A', 'R', 'C'
 /*0x04*/ int FileSize;
-/*0x08*/ int Unknown1; // Always 0x20
+/*0x08*/ int ConstInt20A; // Always 0x20
 /*0x0C*/ int FileDataOffset;
 /*0x10*/ int FileDataSize1; // No idea why these are duplicated. They always appear to be the same
 /*0x14*/ int FileDataSize2; // Same as above.
 /*0x18*/ int Padding1;
 /*0x1C*/ int Padding2;
 /*0x20*/ int NodeCount; // Number of Nodes within an Archive
-/*0x24*/ int Unknown2; //Always 0x20
+/*0x24*/ int ConstInt20B; // Always 0x20
 /*0x28*/ int FileEntryCount;
 /*0x2C*/ int FileEntriesOffset;
 /*0x30*/ int StringTableLength;
@@ -27,7 +27,7 @@ The header of an archive is padded out to be 64/0x40 bytes long. It contains the
 
 # Node
 
-Nodes are 16/0x10 bytes long. They represent every directory in the archive. They are not a 1:1 indication of the directories contained within the archive as the archive uses specially named nodes ('.', '..'). They have the following  properties:
+Nodes are 16/0x10 bytes long. They represent every directory in the archive, and can be viewed as a 1:1 representation of the archive's directory structure. They have the following  properties:
 
 ```
 /*0x00*/ char[4] Type; // "ROOT", "DZB", "DZR", "DZS", "TIMG", "BLO", etc. Usually file type that the folder holds.
@@ -39,7 +39,7 @@ Nodes are 16/0x10 bytes long. They represent every directory in the archive. The
 
 #File Entry
 
-File entries are padded out to be 20/0x14 bytes long. They represent the structure of the archive, and can either be a file or a sub-directory. They have the following properties:
+File entries are padded out to be 20/0x14 bytes long. They represent the flattened structure of the archive. Most of them are actual directories or files. However, each directory has two additional file entries to hold references to the current directory (named ".") and its parent directory (named ".."), similar to Unix-like systems and Windows. File entries have the following properties:
 
 ```
 /*0x00*/ short FileID; // 0xFFFF = Directory, Otherwise used by game's engine to load specific files.
