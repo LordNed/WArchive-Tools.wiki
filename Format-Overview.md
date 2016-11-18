@@ -2,7 +2,7 @@ This page provides an overview of the structure of the archive format. Code to u
 
 # Header
 
-The header of an archive is padded out to be 64/0x40 bytes long. It contains the following properties:
+The header of an archive is padded out to be 64/0x40 bytes long. All offsets listed below are the offsets minus 0x20 (possibly minus the value at offset 0x08). It contains the following properties:
 
 ```
 /*0x00*/ char[4]; // 'R','A', 'R', 'C'
@@ -14,7 +14,7 @@ The header of an archive is padded out to be 64/0x40 bytes long. It contains the
 /*0x18*/ int Padding1;
 /*0x1C*/ int Padding2;
 /*0x20*/ int NodeCount; // Number of Nodes within an Archive
-/*0x24*/ int ConstInt20B; // Always 0x20
+/*0x24*/ int NodeOffset; // Where the node definitions start
 /*0x28*/ int FileEntryCount;
 /*0x2C*/ int FileEntriesOffset;
 /*0x30*/ int StringTableLength;
